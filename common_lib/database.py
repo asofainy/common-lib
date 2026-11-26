@@ -1,4 +1,3 @@
-
 import logging
 import os
 import sqlalchemy
@@ -20,7 +19,7 @@ logger = logging.getLogger('service')
 
 if os.getenv("APP_ENV") == "dev" :
     URL = "sqlite:///dev.db"
-    connect_args = {"check_same_thread": False}
+    connect_args = {"check_same_thread": False, "timeout": 30}
 
 else :
     
