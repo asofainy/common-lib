@@ -42,7 +42,7 @@ def start_logging():
     with open(config_logging, 'r', encoding='utf-8') as file:
         yml = yaml.safe_load(file)
 
-    handlers = ConfigClient.get_property(key="HANDLERS", section="LOG").split(',')
+    handlers = [handler.strip() for handler in ConfigClient.get_property(key="HANDLERS", section="LOG").split(',')]
     
     if 'file' not in handlers :
         del yml['handlers']['file']
@@ -58,15 +58,6 @@ def start_logging():
 
     logger.info("Detected environment : %s", os.getenv("APP_ENV"))
 
-    # pylint: disable=E1101
-    for l in [ logging.getLogger(name) for name in logging.root.manager.loggerDict ] :
-        if l.level != 0 :
-            logger.debug('Logger %s set to level %s', l.name, str(logging.getLevelName(l.level)))
-    # pylint: enable=E1101
-
     # Filter out /endpoint (filtering /metrics)
     logging.getLogger("uvicorn.access").addFilter(EndpointFilter())
-
-    # Print logging tree
-    #printout()
 

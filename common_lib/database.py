@@ -17,7 +17,13 @@ from common_lib.config.client import ConfigClient
 
 logger = logging.getLogger('service')
 
-if os.getenv("APP_ENV") == "dev" :
+TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL")
+
+if TEST_DATABASE_URL:
+    URL = TEST_DATABASE_URL
+    connect_args = {"check_same_thread": False, "timeout": 30}
+
+elif os.getenv("APP_ENV") == "dev" :
     URL = "sqlite:///dev.db"
     connect_args = {"check_same_thread": False, "timeout": 30}
 

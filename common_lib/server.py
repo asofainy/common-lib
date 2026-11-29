@@ -108,7 +108,14 @@ def start_uvicorn():
 
     logger.info("Starting uvicorn server [env= %s, workers = %s, reload = %s]", os.getenv('APP_ENV'), workers, reload)
     #try :
-    uvicorn.run( 'main:app', host=host, port=port, workers=workers, reload=reload)
+    uvicorn.run(
+        'main:app',
+        host=host,
+        port=port,
+        workers=workers,
+        reload=reload,
+        log_config=None,
+    )
     #except Exception as e :
     #    logger.error(e)
     #    exit(-5)
